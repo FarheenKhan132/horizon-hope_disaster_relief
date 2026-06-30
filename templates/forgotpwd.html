@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HorizonHope - Forgot Password</title>
+    <link rel="stylesheet" href="../static/css/forgotpwd.css">
+    <script defer src="../static/javascript/forgotpwd.js"></script>
+
+</head>
+<body>
+    <!-- Forgot Password Form -->
+    <div class="auth-container">
+        <h1 class="auth-title">Reset Password</h1>
+        <p class="auth-subtitle">Enter your email and we'll send you a link to reset your password</p>
+        
+        <div class="success-message" id="successMessage">
+            Password reset link has been sent to your email!
+        </div>
+        
+        <form class="auth-form" action="/forgot-password" method="POST">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="auth-btn">Send Reset Link</button>
+            </div>
+            
+            <div class="auth-links">
+                <a href="/login">Back to Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/auth-scripts.js"></script>
+</body>
+</html>

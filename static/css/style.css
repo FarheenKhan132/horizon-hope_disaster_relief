@@ -1,0 +1,405 @@
+:root {
+    --primary-color: #001798;
+    --secondary-color: #f4f4f4;
+    --accent-color: #ffcc00cd;
+    --text-color: #06105e;
+    --glass-bg: rgba(17, 20, 188, 0.2);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --primary-color: #001798;
+    --secondary-color: #f4f4f4;
+    --text-color: #06105e;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    transition: background 0.8s, color 0.3s;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Spreads title and links */
+    align-items: center;
+    background: rgba(4, 32, 193, 0.9); /* Adds a strong background color */
+    padding: 15px 5px;
+    position: fixed;
+    top: 0;
+    left:0;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* Navbar Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px; /* Adds space between links */
+    flex-wrap: wrap;
+}
+
+.nav-links li {
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: background 0.5s ease-in-out, text-decoration 0.3s ease-in-out;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-links a:hover {
+    background:rgba(0, 0, 50, 0.7);
+    text-decoration: underline; 
+}
+
+.toggle-container {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.toggle-label {
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.toggle-label:hover {
+    transform: scale(1.2);
+}
+
+header {
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background:whitesmoke rgba(255, 255, 255, 0.834);
+        box-shadow: 0 4px 8px rgba(42, 81, 144, 0.1);
+        position: fixed;
+        width: 100%;
+        transform: 1.1;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+    }
+}
+
+#typing-text {
+    font-size: 50px;
+    font-weight:bolder;
+    font-style:var(--primary-color) italic;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    height: 87vh;
+    background: #e3e5f2;
+    position: relative;
+}
+
+.hero-title {
+  position: absolute;
+  top: 140px;
+  left: 50px;
+  font-size: 65px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  color: var(--primary-color);
+  z-index: 3;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Styling the content on the left */
+.hero-content {
+    max-width: 50%;
+}
+.hero-content h2 {
+    font-size: 38px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    opacity: 0;
+    position:absolute;
+    transition: opacity 1s ease-in-out;  
+    margin-top: -20px;
+    margin-left: 8%;
+}
+
+.hero-content h2.active {
+  opacity: 1;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.hero-image {
+    position: relative;
+    width: 100%;
+    display: flex;
+    margin-top: 83px;
+    margin-left: 60%;
+    justify-content: right;
+}
+
+.hero-image img {
+  width: 623px;
+  height: 640px;
+  max-width: 780px;
+}
+
+.btn {
+  background: none;
+  border: none;
+  padding: 20px 70px;
+  margin: 0;
+  cursor: pointer;
+  top: 200px;
+}
+
+.btn-icon {
+  width: 204px;
+  height: 110px;
+  border-radius: 20%;
+  transition: transform 0.2s ease;
+  position: relative;
+  top: 280px; /* Moves icon down */
+  left: 90px;
+}
+
+.btn-container {
+  position: absolute;
+  top: 210px; /* Adjust as needed to be just under the title */
+  left: 50px; /* Matches the left positioning of the title */
+}
+
+.btn:hover .btn-icon {
+  transform: scale(1.2);
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Section Styles */
+.community-section {
+    background-color: #f7f7f7;
+    padding: 80px 20px;
+    text-align: center;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  
+  .section-subtitle {
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    font-size: 1rem;
+  }
+  
+.our-community {
+    background-color:whitesmoke;
+    padding: 80px 20px;
+    text-align: center;
+    font-family:'Times New Roman', Times, serif;
+  }
+  
+  .our-community h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #333;
+  }
+  
+  /* Card grid layout */
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1500px;
+    height: 500px;
+    margin: 0 auto;
+  }
+  
+  /* Individual card */
+  .community-card {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 100px 100px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  
+  /* Card icon */
+  .card-icon {
+    width: 300px;
+    height: 300px;
+    transition: transform 0.3s ease;
+    margin-bottom: 15px;
+  }
+  
+  /* Title */
+  .card-title {
+    font-size: 1.9rem;
+    font-family: 'Times New Roman', Times, serif;
+    text-align: center;
+  }
+  
+  /* Role-based colors */
+  .card-title.red { color: #e53935; }
+  .card-title.green { color: #43a047; }
+  .card-title.blue { color: #0e79d7; }
+  
+  /* Overlay content */
+  .card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(252, 138, 138, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.8s ease;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 20px;
+  }
+
+  .card-overlay p {
+    font-size: 25px;
+    margin: 0 auto 40px auto;
+    margin-bottom: 40px;
+    color: #410505;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  .card-overlay1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(133, 253, 191, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.8s ease;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 20px;
+  }
+
+  .card-overlay1 p {
+    font-size: 25px;
+    margin: 0 auto 40px auto;
+    margin-bottom: 40px;
+    color: hsl(144, 82%, 11%);
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  .card-overlay2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(160, 238, 244, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.8s ease;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 20px;
+  }
+
+  .card-overlay2 p {
+    font-size: 25px;
+    margin: 0 auto 40px auto;
+    margin-bottom: 40px;
+    color: hsl(238, 86%, 14%);
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  /* On hover */
+  .community-card:hover .card-icon {
+    transform: translateY(-10px);
+  }
+  
+  .community-card:hover .card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+    
+  .community-card:hover .card-overlay1 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .community-card:hover .card-overlay2 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+/* About Us Section */
+.about-us {
+    background: #e3e5f2;/* Light background */
+    color: var(--text-color);
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 50px; /* Adds spacing from previous sections */
+}
+
+.about-us h2 {
+    font-size: 30px;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.about-us p {
+    font-size: 18px;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.6;
+}

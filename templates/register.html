@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - HorizonHope</title>
+    <link rel="stylesheet" href="../static/css/register.css">
+    <script defer src="../static/javascript/register.js"></script>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <img src="../static/images/support.jpg" alt="HorizonHope Logo" class="logo" id="role-logo">
+            <h1>Create Account</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+        
+        <form class="register-form" action="/register" method="POST" autocomplete="off">
+            <div class="form-row">
+            <div class="input-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" name="full-name" id="full-name" autocomplete="off"  required>
+            </div>            
+            </div>
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" autocomplete="new-email" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="reg-password">Password</label>
+                <div class="password-input-wrapper">
+                    <input type="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}"
+                    title="Password must be at least 8 characters long, include uppercase, lowercase, number, and special character."  
+                    name="reg-password" id="reg-password" autocomplete="new-password" required>
+
+                    <span class="toggle-password">
+                        <i class="eye-icon">👁️</i>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="reg-confirm-password">Confirm Password</label>
+                <div class="password-input-wrapper">
+                    <input type="password" name="reg-confirm-password" id="reg-confirm-password" required>
+                    <span class="toggle-password">
+                        <i class="eye-icon">👁️</i>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="user-type">I am a:</label>
+                <select id="user-type" name="user-type" required autocomplete="off">
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="victim">Disaster Victim</option>
+                    <option value="volunteer">Volunteer</option>
+                    <option value="donor">Donor</option>
+                </select>
+            </div>
+                        
+            <div class="input-group">
+                <label for="address">Address</label>
+                <input type="text" name="address" id="address" required>
+            </div>
+
+            <button type="submit" class="register-btn">Create Account</button>
+            
+            <div class="login-link">
+                Already have an account? <a href="/login">Log in</a>
+
+            </div>
+        </form>
+    </div>
+    
+    <script src="register-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HorizonHope - Disaster Relief Platform</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script defer src="../static/javascript/script.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>   
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#our-community">Our Community</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="/login" class="active">Login</a></li>
+
+    </ul>
+</nav>
+    </header>
+
+    <!-- Hero Section (Parallax) -->
+    <section id="hero" class="hero">
+        <div class="hero-title">HorizonHope</div>
+        <div class="hero-content">
+            <h2>Helping Hands in Times of Crisis</h2>
+            <h2>Bridging Hope & Hands in <br>Times of Crisis</h2>
+            <h2>Together We Rise in Times of Crisis</h2>
+        </div>
+
+<!-- Image -->
+<div class="hero-image">
+  <img src="../static/images/logo.png" alt="Disaster Relief Image">
+</div>
+
+<!-- Existing Button -->
+<div class="btn-container">
+  <button onclick="document.getElementById('helpForm').style.display='block'" class="btn btn-accent">
+    <img src="../static/images/help2.png" alt="Help Icon" class="btn-icon"> 
+  </button>
+</div>
+</section>
+
+<!-- 🔽 Help Request Pop-Up Form -->
+<div id="helpForm" 
+  style="display:none; 
+  position: fixed; 
+  top: 20%; 
+  left: 50%; 
+  width: 500px;
+  transform: translateX(-50%);
+  background: #fff; 
+  font-family: 'Times New Roman', Times, serif;
+  font-size: large;
+  padding: 40px; 
+  box-shadow: 0 0 10px rgba(0,0,0,0.3); 
+  z-index: 1000; 
+  border-radius: 10px;">
+  
+  <h3>Submit Help Request</h3>
+  <form action="/submit_help_request" method="POST">
+
+    <!-- Name Row -->
+    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+      <label for="name" style="width: 100px;">Name</label>
+      <input type="text" name="name" required 
+             style="flex: 1; height: 35px; font-size: 16px;">
+    </div>
+
+    <!-- Type Row -->
+    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+      <label for="type" style="width: 100px;">Type</label>
+      <select name="type" required 
+              style="flex: 1; height: 35px; font-size: 16px;">
+        <option value=""> Select Type </option>
+        <option value="Medical">Medical</option>
+        <option value="Food">Food</option>
+        <option value="Shelter">Shelter</option>
+        <option value="Rescue">Rescue</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <!-- Location Row -->
+    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+      <label for="location" style="width: 100px;">Location</label>
+      <input type="text" name="location" required 
+             style="flex: 1; height: 35px; font-size: 16px;">
+    </div>
+
+    <!-- Description Row -->
+    <div style="display: flex; align-items: flex-start; margin-bottom: 20px;">
+      <label for="description" style="width: 100px; margin-top: 5px;">Description</label>
+      <textarea name="description" required 
+                style="flex: 1; height: 100px; font-size: 16px;"></textarea>
+    </div>
+
+    <!-- Buttons -->
+    <button type="submit" style="padding: 10px 20px;">Send Request</button>
+    <button type="button" onclick="document.getElementById('helpForm').style.display='none'" style="padding: 10px 20px;">Cancel</button>
+
+  </form>
+</div>
+
+<!-- Optional: Semi-transparent background overlay -->
+<div id="overlay" 
+  style="display:none; 
+  position: fixed; 
+  top:0; 
+  left:0; 
+  width:100%; 
+  height:100%;
+  background-color: rgba(0,0,0,0.5); 
+  z-index: 999;">
+</div>
+
+<!-- JS to toggle both form and overlay -->
+<script>
+  const helpBtn = document.querySelector('.btn-accent');
+  const helpForm = document.getElementById('helpForm');
+  const overlay = document.getElementById('overlay');
+
+  helpBtn.addEventListener('click', () => {
+    helpForm.style.display = 'block';
+    overlay.style.display = 'block';
+  });
+
+  overlay.addEventListener('click', () => {
+    helpForm.style.display = 'none';
+    overlay.style.display = 'none';
+  });
+
+  // Add form submission handler
+  const helpRequestForm = helpForm.querySelector('form');
+  helpRequestForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    
+    try {
+      const response = await fetch('/submit_help_request', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          type: formData.get('type'),
+          location: formData.get('location'),
+          description: formData.get('description')
+        })
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        alert('Your help request has been submitted successfully. We will contact you soon.');
+        helpForm.style.display = 'none';
+        overlay.style.display = 'none';
+        this.reset();
+      } else {
+        alert(result.message || 'An error occurred while submitting your request. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('An error occurred while submitting your request. Please try again.');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+
+
+    <section id="our-community" class="our-community">
+      <h2>Our Community</h2>
+      <div class="card-container">
+    
+        <!-- Victims Card -->
+        <div class="community-card">
+          <img src="../static/images/victim.png" alt="Victims" class="card-icon" />
+          <h3 class="card-title red">Victims</h3>
+          <div class="card-overlay">
+            <p>Those in need of urgent help during disasters, able to request support and receive care.</p>
+          </div>
+        </div>
+    
+        <!-- Supporters Card -->
+        <div class="community-card">
+          <img src="../static/images/supporter.png" alt="Supporters" class="card-icon" />
+          <h3 class="card-title green">Supporters</h3>
+          <div class="card-overlay1">
+            <p>Volunteers and donors ready to assist by contributing their time, resources, or funds.</p>
+          </div>
+        </div>
+    
+        <!-- Organizations Card -->
+        <div class="community-card">
+          <img src="../static/images/organa.png" alt="Organizations" class="card-icon" />
+          <h3 class="card-title blue">Organizations</h3>
+          <div class="card-overlay2">
+            <p>NGOs and local teams managing responses, ensuring transparency and effective coordination.</p>
+          </div>
+        </div>
+    
+      </div>
+    </section>        
+
+<!-- About Us Section (Placed at Bottom) -->
+<section id="about-us" class="about-us">
+    <div class="container">
+        <h2>About Us</h2>
+        <p>
+          At HorizonHope, our mission is to connect disaster victims with local supporters, volunteers, and NGOs, ensuring timely and 
+          effective aid during emergencies. We aim to streamline disaster relief efforts by enabling victims to send help requests, 
+          volunteers to provide assistance, and organizations to coordinate resources. Our platform fosters collaboration, transparency,
+          and quick response, ensuring that no one is left behind in times of crisis. Together, we build resilient communities ready to 
+          respond to natural disasters with empathy and efficiency.
+        </p>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 HorizonHope | Disaster Relief Coordination</p>
+    </footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let headings = document.querySelectorAll(".hero-content h2");
+        let index = 0;
+      
+        function showNextHeading() {
+            // Remove 'active' class from all h2
+            headings.forEach(h2 => h2.classList.remove("active"));
+      
+            // Add 'active' class to the current index
+            headings[index].classList.add("active");
+      
+            // Move to the next heading, loop back if at the end
+            index = (index + 1) % headings.length;
+        }
+      
+        // Show first heading immediately
+        showNextHeading();
+      
+        // Change heading every 3 seconds
+        setInterval(showNextHeading, 3000);
+    });
+</script>
+
+</body>
+</html>

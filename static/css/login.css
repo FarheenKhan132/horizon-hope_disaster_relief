@@ -1,0 +1,169 @@
+/* Base Styles */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Update the logo styling if needed */
+.login-header .logo {
+    width: 100px; /* Slightly larger for better visibility */
+    height: auto;
+    margin-bottom: 15px;
+    transition: all 0.3s ease; /* Smooth transition when image changes */
+}
+/* Login Container */
+.login-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    max-width: 90%;
+    padding: 40px;
+    text-align: center;
+}
+
+/* Header */
+.login-header {
+    margin-bottom: 30px;
+}
+
+.login-header .logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.login-header h1 {
+    color: #0a2e5a;
+    margin: 10px 0 5px;
+    font-size: 28px;
+}
+
+.login-header p {
+    color: #666;
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bolder;
+    color: #444;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 0px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #0a2e5a;
+}
+
+
+/* Options */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.options a {
+    color: #0a2e5a;
+    text-decoration: none;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px; /* space for icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.input-group input[type="password"],
+.input-group input[type="text"] {
+    width: 100%;
+    padding-right: 40px; /* Make space for the eye icon */
+    box-sizing: border-box;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #f4a261;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #e76f51;
+}
+
+/* Register Link */
+.register-link {
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.register-link a {
+    color: #0a2e5a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-header .logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+    transition: all 0.3s ease; /* Add this line for smooth transitions */
+}

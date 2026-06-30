@@ -1,0 +1,194 @@
+/* Base Styles */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+
+/* Registration Container */
+.register-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 450px;
+    max-width: 90%;
+    padding: 40px;
+    margin: 30px 0;
+}
+
+/* Header */
+.register-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.register-header h1 {
+    color: #0a2e5a;
+    margin: 10px 0 5px;
+    font-size: 28px;
+}
+
+.register-header p {
+    color: #666;
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Form Layout */
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #444;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px 0px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #0a2e5a;
+}
+
+
+
+/* Add these to your existing login.css */
+.register-form {
+    margin-top: 20px;
+}
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.input-group input[type="password"],
+.input-group input[type="text"] {
+    width: 100%;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+/* Password Strength */
+.password-strength {
+    height: 4px;
+    background: #eee;
+    margin-top: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.password-strength::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #f4a261;
+    transition: width 0.3s;
+}
+
+
+/* Button */
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #0a2e5a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.register-btn:hover {
+    background-color: #08306b;
+}
+
+/* Login Link */
+.login-link {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.login-link a {
+    color: #0a2e5a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.register-header .logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+    transition: all 0.3s ease; /* Add this line for smooth transitions */
+}
+
+.flash-messages {
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    width: 80%;
+    margin: 10px auto;
+}
+
+.alert.error {
+    background-color: #ffe6e6;
+    color: #cc0000;
+}
+
+.alert.success {
+    background-color: #e6ffe6;
+    color: #008000;
+}

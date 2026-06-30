@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HorizonHope</title>
+    <link rel="stylesheet" href="../static/css/login.css">
+    <script defer src="../static/javascript/login.js"></script>
+
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="../static/images/support.jpg" class="logo" id="role-logo">
+            <h1>Welcome Back</h1>
+        </div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                    {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <form class="login-form" method="POST" action="/login">
+                <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="password" required>
+                    <span class="toggle-password" id="toggle-password">👁️</span>  
+                </div>
+            </div>
+
+            <div class="input-group">
+            <label for="role">Login As</label>
+                <select id="user-type" name="user-type" required autocomplete="off">
+                    <option value=""disabled selected>Select your role</option>
+                    <option value="victim">Disaster Victim</option>
+                    <option value="volunteer">Volunteer</option>
+                    <option value="donor">Donor</option>
+                    <option value="admin">Admin</option>
+
+                </select>
+            </div>
+            
+            <div class="options">
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="/forgot-password">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+            
+            <div class="register-link">
+                Don't have an account? <a href="/register">Register here</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

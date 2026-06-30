@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard</title>
+    <link rel="stylesheet" href="../static/css/donordb.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>Donor Dashboard <span class="currency-indicator">(₹)</span></h1>
+            <div class="header-actions">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <button class="btn btn-outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <button class="btn btn-primary" id="new-donation-btn">
+                    <i class="fas fa-plus"></i> New Donation
+                </button>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Donations Section -->
+            <section class="card donations-section">
+                <div class="card-header">
+                    <h2>My Donations</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" id="refresh-donations">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <table id="donations-table">
+                        <thead>
+                            <tr>
+                                <th>Donation ID</th>
+                                <th>Amount/Type</th>
+                                <th>Request</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Approval</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be populated via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Requests Needing Donations Section -->
+            <section class="card requests-section">
+                <div class="card-header">
+                    <h2>Requests Needing Donations</h2>
+                </div>
+                <div class="card-body">
+                    <table id="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Type</th>
+                                <th>Victim</th>
+                                <th>Urgency</th>
+                                <th>Items Needed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if requests %}
+                                {% for request in requests %}
+                                <tr data-request-id="{{ request.id }}">
+                                    <td>{{ request.id }}</td>
+                                    <td>{{ request.type }}</td>
+                                    <td>{{ request.requester_name }}</td>
+                                    <td><span class="urgency urgency-{{ request.urgency|lower }}">{{ request.urgency }}</span></td>
+                                    <td>{{ request.description }}</td>
+                                    <td>
+                                        <button class="btn btn-outline btn-view-request" data-id="{{ request.id }}">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-primary btn-make-donation" data-id="{{ request.id }}">
+                                            <i class="fas fa-hand-holding-heart"></i> Donate
+                                        </button>
+                                        {% if request.assignment_status != 'completed' %}
+                                        <button class="btn btn-success btn-mark-completed" data-request-id="{{ request.id }}">
+                                            <i class="fas fa-check-circle"></i> Mark Completed
+                                        </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="6" style="text-align:center;">No requests assigned</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section class="card notifications-section">
+                <div class="card-header">
+                    <h2>Recent Notifications</h2>
+                </div>
+                <div class="card-body">
+                    <div class="notifications-list">
+                        {% if notifications %}
+                            {% for notification in notifications %}
+                            <div class="notification-item {% if notification.status == 'unread' %}unread{% endif %}" 
+                                 data-id="{{ notification.id }}"
+                                 data-request-id="{{ notification.request_id }}">
+                                <div>
+                                    <strong>{{ notification.message }}</strong>
+                                    <div class="text-muted">{{ notification.time }}</div>
+                                </div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="notification-item">No notifications</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="donation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Make a Donation</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="donation-form">
+                    <div class="form-group">
+                        <label for="donation-type">Donation Type</label>
+                        <select id="donation-type" class="form-control" required>
+                            <option value="">Select type</option>
+                            <option value="money">Monetary</option>
+                            <option value="food">Food</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="supplies">Supplies</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="amount-group">
+                        <label for="amount">Amount (INR)</label>
+                        <div style="position:relative; display:flex; align-items:center;">
+                            <span style="position:absolute; left:10px; font-weight:bold;">₹</span>
+                            <input type="number" id="amount" class="form-control" min="1" 
+                                   style="padding-left:25px;" placeholder="Enter amount">
+                        </div>
+                    </div>
+                    <div class="form-group" id="items-group" style="display:none;">
+                        <label for="items">Items Description</label>
+                        <textarea id="items" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="request-id">Associated Request (optional)</label>
+                        <select id="request-id" class="form-control">
+                            <option value="">Select request</option>
+                            <!-- Options will be populated from database -->
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Donation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Modal -->
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Request as Completed</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="completionForm">
+                    <input type="hidden" id="completionRequestId">
+                    <div class="form-group">
+                        <label for="completionComment">Completion Details</label>
+                        <textarea id="completionComment" class="form-control" rows="4" required 
+                            placeholder="Please provide details about how you completed this request..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Mark as Completed</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/javascript/donordb.js"></script>
+    <script type="text/javascript">
+        // Pass requests data to JavaScript
+        window.requests = JSON.parse('{{ requests | tojson | safe }}');
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victim Dashboard</title>
+    <link rel="stylesheet" href="../static/css/victimdb.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script defer src="../static/javascript/victimdb.js"></script>
+
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1><i class="fas fa-user-shield"></i> Victim Dashboard</h1>
+            <div class="header-actions">
+                <div class="notification-badge" id="notificationIcon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <button class="btn btn-outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <button class="btn btn-primary" id="new-request-btn">
+                    <i class="fas fa-plus"></i> New Help Request
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Help Requests Section -->
+            <section class="card requests-section">
+                <div class="card-header">
+                    <h2>My Help Requests</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" id="refresh-requests">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="request-data" data-requests='{{ requests | tojson | safe }}' style="display: none;"></div>
+                    <div class="table-responsive">
+                        <table id="requests-table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Type</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Approval</th>
+                                    <th>Location</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if requests %}
+                                    {% for request in requests %}
+                                        <tr>
+                                            <td>{{ request.id }}</td>
+                                            <td>{{ request.type }}</td>
+                                            <td>{{ request.time }}</td>
+                                            <td class="status-{{ request.assignment_status|lower }}">{{request.assignment_status or request.status }}</td>
+                                            <td>{{ request.assigned_to }}</td>
+                                            <td class="status-{{ request.approval_status|lower }}">{{ request.approval_status }}</td>
+                                            <td>{{ request.loc }}</td>
+                                            <td>
+                                                <button class="btn btn-outline view-request" data-id="{{ request.id }}">
+                                                    <i class="fas fa-eye"></i> View
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="8" class="no-requests">
+                                            No requests found. Click "New Help Request" to create one.
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- New Request Modal -->
+    <div class="modal" id="new-request-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Help Request</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="request-form">
+                <div class="form-group">
+                    <label for="request-type">Request Type</label>
+                    <select id="request-type" name="type" class="form-control" required>
+                        <option value="">Select a type</option>
+                        <option value="food">Food Assistance</option>
+                        <option value="shelter">Temporary Shelter</option>
+                        <option value="medical">Medical Help</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="request-user">Submitted By</label>
+                    <input type="text" value="{{ user_name }}" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="request-details">Details</label>
+                    <textarea id="request-details" name="details" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="urgency">Urgency Level</label>
+                    <select id="urgency" name="urgency" class="form-control" required>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="request-location">Location</label>
+                    <input type="text" id="request-location" name="location" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Request Details Modal -->
+    <div id="view-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="request-details-content">
+                <!-- JS will inject request info here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notifications</h3>
+                <button class="close-modal" id="closeNotificationModal">&times;</button>
+            </div>
+            <div class="notification-list" id="notification-list">
+                {% if notifications %}
+                    {% for note in notifications %}
+                        <div class="notification-item {% if note.status == 'unread' %}unread{% endif %}">
+                            <div class="notification-content">
+                                <p class="notification-message">{{ note.msg }}</p>
+                                <small class="notification-time">{{ note.time }}</small>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="notification-item">
+                        <p>No notifications available.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

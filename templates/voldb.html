@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard</title>
+    <link rel="stylesheet" href="../static/css/voldb.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1><i class="fas fa-hands-helping"></i> Volunteer Dashboard</h1>
+            <div class="header-actions">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <button class="btn btn-outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+                <button class="btn btn-primary" id="availability-btn">
+                    <i class="fas fa-calendar-check"></i> Update Availability
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Assigned Requests Section -->
+            <section class="card requests-section">
+                <div class="card-header">
+                    <h2>My Assigned Requests</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline" id="refresh-requests">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if requests %}
+                    <table id="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Type</th>
+                                <th>Requester</th>
+                                <th>Location</th>
+                                <th>Assigned Date</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in requests %}
+                            <tr>
+                                <td>{{ r.id }}</td>
+                                <td>{{ r.type }}</td>
+                                <td>{{ r.requester_name }}</td>
+                                <td>{{ r.location }}</td>
+                                <td>{{ r.assigned_date }}</td>
+                                <td>
+                                    <span class="urgency-badge urgency-{{ r.urgency.lower() }}">
+                                        {{ r.urgency }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-{{ r.assignment_status.lower() }}">
+                                        {{ r.assignment_status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary view-details-btn" data-id="{{ r.id }}" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    {% if r.assignment_status != 'completed' %}
+                                    <button class="btn btn-success btn-mark-completed" data-id="{{ r.id }}" title="Mark as Completed">
+                                        <i class="fas fa-check-circle"></i>
+                                    </button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <p class="no-data-message">No assigned requests found.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- Approval Section -->
+            <section class="card approval-section">
+                <div class="card-header">
+                    <h2>Pending Approval or Completed Requests</h2>
+                </div>
+                <div class="card-body">
+                    <table id="approval-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Type</th>
+                                <th>Requester</th>
+                                <th>Location</th>
+                                <th>Urgency</th>
+                                <th>Assigned Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if approvals %}
+                                {% for a in approvals %}
+                                <tr>
+                                    <td>{{ a.id }}</td>
+                                    <td>{{ a.type }}</td>
+                                    <td>{{ a.requester_name }}</td>
+                                    <td>{{ a.location }}</td>
+                                    <td>
+                                        <span class="urgency-badge urgency-{{ a.urgency.lower() }}">
+                                            {{ a.urgency }}
+                                        </span>
+                                    </td>
+                                    <td>{{ a.assigned_date }}</td>
+                                        <td>
+                                            <span class="status-badge status-{{ a.assignment_status.lower() }}">
+                                                {{ a.assignment_status|capitalize }}
+                                            </span>
+                                        </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="no-data-message">No pending approvals or completed requests found.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section class="card notifications-section">
+                <div class="card-header">
+                    <h2>Recent Notifications</h2>
+                </div>
+                <div class="card-body">
+                    {% if notifications %}
+                    <div class="notifications-list">
+                        {% for note in notifications %}
+                            <div class="notification-item {% if note.status == 'unread' %}unread{% endif %}">
+                                <p><strong>{{ note.time }}</strong>: {{ note.msg }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="no-data-message">No notifications found.</p>
+                    {% endif %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Status Modal -->
+    <div class="modal" id="status-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- View Details Content -->
+                <div id="view-details-content" style="display: none;">
+                    <div class="request-details">
+                        <!-- Content will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Update Status Form -->
+                <form id="status-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" class="form-control" required>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="needs_help">Needs Additional Help</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status-details">Details</label>
+                        <textarea id="status-details" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Availability Modal -->
+    <div class="modal" id="availability-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Your Availability</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="availability-form">
+                    <div class="form-group">
+                        <label>Available Days</label>
+                        <div class="day-checkboxes">
+                            <label><input type="checkbox" name="day" value="mon"> Monday</label>
+                            <label><input type="checkbox" name="day" value="tue"> Tuesday</label>
+                            <label><input type="checkbox" name="day" value="wed"> Wednesday</label>
+                            <label><input type="checkbox" name="day" value="thu"> Thursday</label>
+                            <label><input type="checkbox" name="day" value="fri"> Friday</label>
+                            <label><input type="checkbox" name="day" value="sat"> Saturday</label>
+                            <label><input type="checkbox" name="day" value="sun"> Sunday</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="available-time">Available Time Range</label>
+                        <div class="time-range">
+                            <input type="time" id="available-start" required>
+                            <span>to</span>
+                            <input type="time" id="available-end" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Availability</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Modal -->
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Request as Completed</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="completionForm">
+                    <input type="hidden" id="completionRequestId">
+                    <div class="form-group">
+                        <label for="completionComment">Completion Details</label>
+                        <textarea id="completionComment" class="form-control" rows="4" required 
+                            placeholder="Please provide details about how you completed this request..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Mark as Completed</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/javascript/voldb.js"></script>
+</body>
+</html>
