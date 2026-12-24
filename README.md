@@ -1,19 +1,28 @@
-Horizon Hope Disaster Relief
+# HorizonHope 🌍
 
-A web-based disaster relief coordination platform designed to efficiently connect victims, volunteers, and NGOs.
+**A Network of Hope in Times of Chaos**
 
-🚀 Features
+HorizonHope is a web-based disaster relief coordination platform designed to connect people affected by disasters with volunteers and donors. It helps organize relief requests, manage assignments, and track assistance through a centralized platform.
 
-    Real-time Coordination: Facilitates quick communication and resource sharing during emergencies.
+### Features
 
-    User Roles: Dedicated interfaces for victims to request help and for volunteers/NGOs to provide assistance.
+- User registration and login with role-based dashboards.
+- Help requests with type, description, location, and urgency.
+- Victim dashboard to track submitted requests and their status.
+- Admin dashboard to monitor requests, users, and assignments.
+- Admin assignment of requests to volunteers and donors.
+- Volunteer dashboard to view assigned requests and their progress.
+- Notifications for request updates.
 
-    Resource Tracking: Efficient management of relief supplies and aid distribution.
+### User Roles
 
-🛠️ Technologies Used
+- **Victim:** Submit and track help requests.
+- **Volunteer:** View and manage assigned requests.
+- **Donor:** Participate in the relief coordination process.
+- **Admin:** Monitor users, requests, and assignments.
 
-    Backend: Python, Flask
+### Tech Stack
 
-    Database: SQL
-
-    Frontend: HTML, CSS, JavaScript
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python, Flask
+- **Database:** MySQL
